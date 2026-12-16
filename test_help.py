@@ -2,8 +2,8 @@
 """A/B help test: ONE Groq planner turn -> validated plan -> Daemon3 executes a real
 multi-step terminal task unattended. Verify by report file + screenshot + clipboard."""
 import json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import ev, active, focus, cursorpos
 from fastctl3 import Daemon3
 

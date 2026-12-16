@@ -31,13 +31,13 @@ Plan steps (executed locally in one run, with snapshot/restore):
     atspi_text      {app, role?, name_contains?, index?}
 """
 import base64, json, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 import fastctl as F
 from cdp_client import CdpClient
 from fastctl2 import PointerServer
 
-FASTD = "/home/ken/Projects/tmp/fastd/fastd"
+FASTD = "/home/ken/Projects/fastagent/fastd"
 
 class FastdClient:
     def __init__(self):

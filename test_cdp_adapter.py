@@ -2,8 +2,8 @@
 """CDP adapter test (isolated Chromium :9223): DOM search -> trusted click -> play ->
 second tab playing -> pause ALL media -> assert -> close extra tab. No Hyprland actions."""
 import sys, time, traceback
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl3 import Daemon3
 
 d = Daemon3()

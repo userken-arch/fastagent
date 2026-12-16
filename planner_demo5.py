@@ -4,8 +4,8 @@
  B) `opencode run --agent fastagent-planner` CLI (DeepSeek Flash Free per agent config)
 Whichever replies first with a valid plan gets validated + executed by Daemon3."""
 import base64, json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 
@@ -73,7 +73,7 @@ def try_cli():
     t0 = time.time()
     proc = subprocess.run(["opencode", "run", "--archived", "--agent", "fastagent-planner",
                            "--format", "json", GOAL],
-                          capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/tmp")
+                          capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/fastagent")
     dt = time.time() - t0
     texts = []
     for line in proc.stdout.splitlines():

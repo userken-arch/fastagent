@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, os, subprocess, sys, time, urllib.request, urllib.error, re
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import ev, active, focus, cursorpos
 from fastctl3 import Daemon3
 

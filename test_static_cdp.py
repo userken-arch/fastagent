@@ -3,7 +3,7 @@
 driven from here through an SSH tunnel. Semantic chain only:
 goto (429-recovering) -> wait #firstHeading -> click_text 'Wayland' -> wait heading -> screenshot."""
 import json, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from cdp_client import CdpClient
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:19223"

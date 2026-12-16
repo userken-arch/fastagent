@@ -5,7 +5,7 @@
     if a track play button exists, click it and report media state (login walls fail loudly).
 No site-specific code in the daemon; all values are call arguments."""
 import json, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from cdp_client import CdpClient
 
 c = CdpClient()

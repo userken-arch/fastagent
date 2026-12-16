@@ -3,7 +3,7 @@
  click button (label Count: 0->1), set slider 42->77, switch tab Alpha->Beta,
  read line-edit text — all semantic, no pixels. Cleans up the app process."""
 import os, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from atspi_client import AtspiClient
 
 def _has(client, role, name_contains):
@@ -15,7 +15,7 @@ def _has(client, role, name_contains):
 
 results = {}
 env = dict(os.environ, QT_ACCESSIBILITY="1", QT_LINUX_ACCESSIBILITY_ALWAYS_ON="1")
-proc = subprocess.Popen([sys.executable, "/home/ken/Projects/tmp/fastd/qt_spike_app.py"],
+proc = subprocess.Popen([sys.executable, "/home/ken/Projects/fastagent/qt_spike_app.py"],
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                         start_new_session=True, env=env)
 print("qt app pid:", proc.pid)

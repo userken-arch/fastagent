@@ -158,5 +158,5 @@ never do pixel arithmetic; the daemon resolves geometry from live state.
 - `launch_browser.sh` — managed Chromium launcher (headed/headless, any port/profile)
 - `atspi_client.py` — AT-SPI2 semantic client (tree/find/click/select/focus/set-value/text/action)
 - `fastd.c` (+ generated protocol code for virtual-keyboard/data-control/screencopy)
-- `../fastctl.py`, `../fastctl2.py` — Hyprland socket client, persistent pointer server (`vinput2`)
+- `fastctl.py`, `fastctl2.py` — Hyprland socket client, persistent pointer server (`vinput2`)
 - Tests: `test_cdp_adapter.py`, `test_generic_sites.py`, `test_atspi.py`, `test_atspi_plan.py`, `planner_demo*.py`, `test_help.py`

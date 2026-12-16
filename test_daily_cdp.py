@@ -2,7 +2,7 @@
 """Daily-profile CDP verification (:9222): tabs restored, logged-in session present,
 pause-all-media across tabs, trusted play with advancing currentTime, pause again."""
 import json, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from cdp_client import CdpClient
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:9222"

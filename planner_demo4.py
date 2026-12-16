@@ -3,8 +3,8 @@
 OpenCode server API. Fixed reply matcher (new assistant id + completed + non-empty text).
 Executes the semantic plan through Daemon3."""
 import base64, json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

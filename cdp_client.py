@@ -9,7 +9,7 @@ Endpoint overridable via CDP_BASE env or constructor arg, e.g.
 """
 import json, os, subprocess, time
 
-CDP_DAEMON = "/home/ken/Projects/tmp/fastd/cdp-daemon.mjs"
+CDP_DAEMON = "/home/ken/Projects/fastagent/cdp-daemon.mjs"
 
 class CdpClient:
     def __init__(self, base=None):

@@ -3,8 +3,8 @@
 with desktop snapshot/restore. Slider value is read live first (setup) and
 embedded in the plan (plans are static; two-phase replanning is future work)."""
 import json, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from atspi_client import AtspiClient
 from fastctl import focus as hypr_focus, active as hypr_active, cursorpos
 from fastctl3 import Daemon3

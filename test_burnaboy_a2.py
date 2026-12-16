@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """BurnaBoy phase A2: groq planner with corrected state (no playing YAMOTO window exists)."""
 import json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

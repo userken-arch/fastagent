@@ -2,8 +2,8 @@
 """Planner demo v6: Groq (qwen/qwen3.8-27b) via chat completions, key read in-process
 from homelab file (never printed). System prompt = fastagent-planner agent body."""
 import json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

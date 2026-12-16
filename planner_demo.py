@@ -2,8 +2,8 @@
 """Planner demo: free-model (Muse Ember 1.1 Free via `opencode run`) emits a JSON plan,
 daemon validates + executes it locally. No paid API, no credits needed."""
 import json, re, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 
@@ -46,7 +46,7 @@ t0 = time.time()
 proc = subprocess.run(
     ["opencode", "run", "--archived", "--model", "opencode/muse-ember-1.1-free",
      "--format", "json", prompt],
-    capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/tmp")
+    capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/fastagent")
 dt = time.time() - t0
 texts, usage = [], {}
 for line in proc.stdout.splitlines():

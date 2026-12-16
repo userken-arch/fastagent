@@ -2,8 +2,8 @@
 """BurnaBoy task phase A: Groq planner -> validated plan -> Daemon3 executes.
 Pause current YouTube video, open new tab, navigate to search results, screenshot both."""
 import json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

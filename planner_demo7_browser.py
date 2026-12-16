@@ -3,8 +3,8 @@
 Chromium (:9223). Task: pause ALL media, search YouTube, click official video,
 play it, verify, screenshot. No pixels, no desktop input."""
 import json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from cdp_client import CdpClient
 from fastctl3 import Daemon3
 

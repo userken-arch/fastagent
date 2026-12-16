@@ -2,8 +2,8 @@
 """Planner demo v3: minimal custom agent (fastagent-planner) via warm OpenCode server API.
 Short user prompt (schema lives in agent system prompt), semantic steps, timed end-to-end."""
 import base64, json, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

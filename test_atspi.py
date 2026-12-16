@@ -6,8 +6,8 @@
     win.zoom-best-fit back; window.close action -> app gone from tree + Hyprland.
 Cleans up both processes. Exit 1 if any section fails."""
 import json, re, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
-sys.path.insert(0, "/home/ken/Projects/tmp")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from atspi_client import AtspiClient
 from fastctl import ev as hypr_ev
 

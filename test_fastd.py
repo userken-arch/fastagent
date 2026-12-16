@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 import base64, json, subprocess, sys, time
-sys.path.insert(0, "/home/ken/Projects/tmp")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import ev, active, focus, cursorpos, move
 
-FASTD = "/home/ken/Projects/tmp/fastd/fastd"
+FASTD = "/home/ken/Projects/fastagent/fastd"
 
 class Fastd:
     def __init__(self):

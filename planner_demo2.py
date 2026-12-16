@@ -2,8 +2,8 @@
 """Planner demo v2: warm OpenCode server API (persistent session, Ember low variant)
 + semantic window steps executed by Daemon3. Measures planner latency end-to-end."""
 import base64, json, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 

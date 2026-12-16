@@ -15,8 +15,8 @@ expect_class) before Daemon3 executes them locally with asserts + snapshot/resto
 Browser-only plans never touch desktop cursor/focus.
 """
 import argparse, base64, hashlib, json, os, re, subprocess, sys, time, urllib.request, urllib.error
-sys.path.insert(0, "/home/ken/Projects/tmp")
-sys.path.insert(0, "/home/ken/Projects/tmp/fastd")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
+sys.path.insert(0, "/home/ken/Projects/fastagent")
 from fastctl import cursorpos
 from fastctl3 import Daemon3
 from cdp_client import CdpClient
@@ -118,7 +118,7 @@ def plan_cli(user: str):
     t0 = time.time()
     proc = subprocess.run(["opencode", "run", "--archived", "--agent", "fastagent-planner",
                            "--format", "json", user],
-                          capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/tmp")
+                          capture_output=True, text=True, timeout=240, cwd="/home/ken/Projects/fastagent")
     texts = []
     for line in proc.stdout.splitlines():
         try: ev = json.loads(line)

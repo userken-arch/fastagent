@@ -7,7 +7,7 @@
 Planner transports (auto order):
   groq : direct Groq chat API (key from env GROQ_API_KEY or homelab groq_api_key.txt)
   api  : warm OpenCode server API, fastagent-planner agent, FASTAGENT_API_MODEL
-         (default mine/gemini-3.5-flash-lite)
+         (default opencode/muse-ember-1.1-free)
   cli  : `opencode run --agent fastagent-planner` (agent's configured free model)
 
 Plans are validated against an allowlist (shot paths under /tmp, vk_type needs
@@ -87,7 +87,7 @@ def plan_api(user: str):
         t0 = time.time()
         with urllib.request.urlopen(r, timeout=90) as resp:
             return resp.status, json.loads(resp.read().decode() or "{}"), time.time() - t0
-    spec = os.environ.get("FASTAGENT_API_MODEL", "mine/gemini-3.5-flash-lite")
+    spec = os.environ.get("FASTAGENT_API_MODEL", "opencode/muse-ember-1.1-free")
     provider, mid = spec.split("/", 1)
     t_all = time.time()
     st, body, _ = req("POST", "/api/session", {"title": "fastagent-planner"})

@@ -11,7 +11,7 @@ waits, and snapshot/restore. You watch; it verifies by state, not by vibes.
 goal (english)
   └─► planner transport (fallback chain, $0)
         groq: direct API qwen/qwen3.8-27b          (~1–2s/turn)
-        api : warm OpenCode server, fastagent-planner agent, mine/gemini-3.5-flash-lite (~2.5s)
+        api : warm OpenCode server, fastagent-planner agent, opencode/muse-ember-1.1-free
         cli : opencode run --agent fastagent-planner (deepseek-v4.1-flash-free) (~3–10s)
   └─► validate plan (allowlist, /tmp shot paths, vk_type needs expect_class)
   └─► Daemon3 executor (one local run, no LLM round-trips per action)
@@ -45,7 +45,7 @@ python3 fastagent.py run --stream "Pause all media, open Wikipedia Hyprland, scr
 ```
 
 Env: `CDP_BASE` (default `http://127.0.0.1:9223`), `GROQ_API_KEY`/`GROQ_MODEL`,
-`FASTAGENT_API_MODEL` (default `mine/gemini-3.5-flash-lite`),
+`FASTAGENT_API_MODEL` (default `opencode/muse-ember-1.1-free`),
 `FASTAGENT_PROFILE` for the launcher.
 
 ## Controlling your DAILY browser (logged-in profile) — DONE 2026-12-13

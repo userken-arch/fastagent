@@ -178,7 +178,7 @@ For forms, use `browser_call` with the daemon's `snapshot` → `type_id` → `cl
 
 - `type_id` now clears **contenteditable** editors too (LinkedIn's headline and description
   fields are editable divs, not inputs; before, the new text was appended to the old).
-- `set_files {files, selector?}` attaches local files to an `<input type=file>` (the last one on the page by default). Click the site's own upload button first so its input exists.
+- `set_files {files, selector?}` attaches local files to an `<input type=file>` (the last one on the page by default). Click the site's own upload button first: the daemon intercepts the file picker that opens, so no native "Open Files" window appears on the person's screen, and `set_files` fills the input that asked. Interception lasts only while the daemon is connected.
 - The snapshot does not number every control: some dialog buttons (an image editor's Next, a link preview's ✕) are missing from it. Tag the exact element by its label and position with `eval`, then `click_selector` it, so the click still goes to one known element.
 - LinkedIn hides the composer's Media button while a link preview card is shown; remove the card first.
 - `select_id {id, option}` picks a <select> option by its visible text in a way React notices.

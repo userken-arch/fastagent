@@ -84,6 +84,10 @@ async function attach(target) {
       session.pending.delete(m.id);
       if (m.error) p.rej(new Error(`${p.method}: ${JSON.stringify(m.error)}`));
       else p.res(m.result);
+    } else if (m.method === "Page.fileChooserOpened") {
+      // Intercepted (see ensureDomains): no native "Open Files" window appears on the person's
+      // screen. Remember which input asked, so set_files can fill it.
+      session.chooser = { backendNodeId: m.params.backendNodeId, mode: m.params.mode, at: now() };
     }
   };
   ws.onclose = () => { sessions.delete(target.id); };
@@ -110,6 +114,10 @@ async function ensureDomains(session) {
   await send(session, "Page.enable").catch(() => {});
   await send(session, "Runtime.enable").catch(() => {});
   await send(session, "DOM.enable").catch(() => {});
+  // A click of ours that opens a file picker must not pop a native dialog on the person's screen
+  // (it did, on LinkedIn's Media button). Only this connection intercepts: when the daemon exits,
+  // the tab's own uploads work normally again.
+  await send(session, "Page.setInterceptFileChooserDialog", { enabled: true }).catch(() => {});
   session.enabled = true;
 }
 
@@ -406,13 +414,20 @@ const commands = {
   async set_files(args = {}) {
     const { session } = await getSession(args);
     await ensureDomains(session);
+    const files = (args.files || []).map(String);
+    if (!files.length || files.some(f => !f.startsWith("/"))) throw new Error("set_files: give absolute file paths");
+    // Prefer the input whose picker our last click opened (intercepted, so no dialog was shown).
+    const ch = session.chooser;
+    if (!args.selector && ch && now() - ch.at < 60000) {
+      session.chooser = null;
+      await send(session, "DOM.setFileInputFiles", { files, backendNodeId: ch.backendNodeId });
+      return { attached: files, via: "intercepted file chooser" };
+    }
     const sel = JSON.stringify(args.selector || "input[type=file]");
     const r = await send(session, "Runtime.evaluate", { expression: `[...document.querySelectorAll(${sel})].pop() || null` });
     if (!r.result?.objectId) throw new Error(`set_files: no element matches ${sel}`);
-    const files = (args.files || []).map(String);
-    if (!files.length || files.some(f => !f.startsWith("/"))) throw new Error("set_files: give absolute file paths");
     await send(session, "DOM.setFileInputFiles", { files, objectId: r.result.objectId });
-    return { attached: files };
+    return { attached: files, via: "selector" };
   },
 
   // Choose an option in a <select> by its visible text. Uses the native value setter plus input/change

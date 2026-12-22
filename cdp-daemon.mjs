@@ -401,6 +401,23 @@ const commands = {
     return { typed: String(args.text ?? "").length, submitted: !!args.submit };
   },
 
+  // Choose an option in a <select> by its visible text. Uses the native value setter plus input/change
+  // events, so React-controlled selects (LinkedIn) see the change.
+  async select_id(args = {}) {
+    const { session } = await getSession(args);
+    const v = await evaluate(session, `(() => { const el = document.querySelector('[data-orbit-id="${Number(args.id)}"]');
+      if (!el || el.tagName !== 'SELECT') return JSON.stringify({ error: 'element [${Number(args.id)}] is not a select' });
+      const want = ${JSON.stringify(String(args.option ?? ""))};
+      const opt = [...el.options].find(o => o.text.trim() === want);
+      if (!opt) return JSON.stringify({ error: 'no option ' + want, options: [...el.options].map(o => o.text.trim()) });
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, opt.value);
+      el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+      return JSON.stringify({ selected: opt.text.trim(), value: el.value }); })()`);
+    const r = JSON.parse(v);
+    if (r.error) throw new Error(`select_id: ${r.error}${r.options ? ' (have: ' + r.options.join(', ') + ')' : ''}`);
+    return r;
+  },
+
   async press(args = {}) {
     const { session } = await getSession(args);
     const KEYS = { Enter: [13, "\r"], Escape: [27, ""], Tab: [9, ""], Backspace: [8, ""], Space: [32, " "], ArrowDown: [40, ""], ArrowUp: [38, ""],

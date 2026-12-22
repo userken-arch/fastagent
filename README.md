@@ -178,6 +178,7 @@ For forms, use `browser_call` with the daemon's `snapshot` → `type_id` → `cl
 
 - `type_id` now clears **contenteditable** editors too (LinkedIn's headline and description
   fields are editable divs, not inputs; before, the new text was appended to the old).
+- `select_id {id, option}` picks a <select> option by its visible text in a way React notices.
 - `press` takes `"mods": "shift"` (also ctrl, alt, meta). Rich editors need **Shift+Enter**
   for a line break; plain Enter is ignored or submits.
 - Snapshot numbers change between page loads. Find an element by its label in the snapshot

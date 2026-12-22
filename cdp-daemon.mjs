@@ -401,6 +401,20 @@ const commands = {
     return { typed: String(args.text ?? "").length, submitted: !!args.submit };
   },
 
+  // Attach local files to an <input type=file> (pages can't fill these from script; CDP can).
+  // args: files (absolute paths), selector (default: the last file input on the page).
+  async set_files(args = {}) {
+    const { session } = await getSession(args);
+    await ensureDomains(session);
+    const sel = JSON.stringify(args.selector || "input[type=file]");
+    const r = await send(session, "Runtime.evaluate", { expression: `[...document.querySelectorAll(${sel})].pop() || null` });
+    if (!r.result?.objectId) throw new Error(`set_files: no element matches ${sel}`);
+    const files = (args.files || []).map(String);
+    if (!files.length || files.some(f => !f.startsWith("/"))) throw new Error("set_files: give absolute file paths");
+    await send(session, "DOM.setFileInputFiles", { files, objectId: r.result.objectId });
+    return { attached: files };
+  },
+
   // Choose an option in a <select> by its visible text. Uses the native value setter plus input/change
   // events, so React-controlled selects (LinkedIn) see the change.
   async select_id(args = {}) {

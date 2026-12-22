@@ -3,6 +3,7 @@
 
   fastagent.py ping
   fastagent.py run "<goal>" [--transport auto|groq|api|cli] [--dry-run] [--no-restore]
+  fastagent.py exec plan.json|- [--dry-run] [--no-restore]   run a hand-written plan, no planner
 
 Planner transports (auto order):
   groq : direct Groq chat API (key from env GROQ_API_KEY or homelab groq_api_key.txt)
@@ -362,6 +363,27 @@ def cmd_run(goal: str, transport: str, dry_run: bool, no_restore: bool, stream: 
     finally:
         d.close()
 
+def cmd_exec(path: str, dry_run: bool, no_restore: bool):
+    """Run a plan written by hand (or by another agent): same allowlist, no planner call.
+    Use it when the exact steps matter, such as filling a form on a logged-in site."""
+    text = sys.stdin.read() if path == "-" else open(path).read()
+    plan = validate_plan(text)
+    print(f"plan validated ({len(plan)} steps)")
+    if dry_run:
+        for i, s in enumerate(plan): print(f"  step {i}: {json.dumps(s)[:220]}")
+        print("DRY RUN: not executing")
+        return 0
+    d = Daemon3()
+    try:
+        d.run(plan, restore=not no_restore, label="fastagent-exec")
+        print("RUN PASS")
+        return 0
+    except Exception as e:
+        print(f"RUN FAILED: {e}")
+        return 1
+    finally:
+        d.close()
+
 def main():
     ap = argparse.ArgumentParser(prog="fastagent")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -372,9 +394,15 @@ def main():
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--no-restore", action="store_true")
     r.add_argument("--stream", action="store_true", help="NDJSON streaming execution via Groq SSE (time-to-first-action)")
+    x = sub.add_parser("exec", help="run a hand-written JSON plan (file path, or - for stdin)")
+    x.add_argument("plan")
+    x.add_argument("--dry-run", action="store_true")
+    x.add_argument("--no-restore", action="store_true")
     a = ap.parse_args()
     if a.cmd == "ping":
         cmd_ping(); return 0
+    if a.cmd == "exec":
+        return cmd_exec(a.plan, a.dry_run, a.no_restore)
     return cmd_run(" ".join(a.goal), a.transport, a.dry_run, a.no_restore, stream=a.stream)
 
 if __name__ == "__main__":

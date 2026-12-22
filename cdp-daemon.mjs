@@ -388,7 +388,13 @@ const commands = {
       const centre = await findAndCentre(session, `document.querySelector('[data-orbit-id="${Number(args.id)}"]')`);
       if (!centre) throw new Error(`type_id: element [${args.id}] is gone; take a new snapshot`);
       await trustedClickAt(session, centre.x, centre.y);
-      if (args.clear !== false) await evaluate(session, `(() => { const el = document.querySelector('[data-orbit-id="${Number(args.id)}"]'); if (el && 'value' in el) { el.select?.(); } return true; })()`);
+      // Select what is there so the typed text replaces it. Inputs and textareas have select();
+      // rich editors (contenteditable, as on LinkedIn) need a selection range over their contents.
+      if (args.clear !== false) await evaluate(session, `(() => { const el = document.querySelector('[data-orbit-id="${Number(args.id)}"]'); if (!el) return false;
+        if ('value' in el) { el.select?.(); return true; }
+        const ed = el.isContentEditable ? el : el.querySelector('[contenteditable=true]');
+        if (ed) { ed.focus(); const r = document.createRange(); r.selectNodeContents(ed); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        return true; })()`);
     }
     await send(session, "Input.insertText", { text: String(args.text ?? "") });
     if (args.submit) await commands.press({ ...args, key: "Enter" });
@@ -401,7 +407,10 @@ const commands = {
                    ArrowLeft: [37, ""], ArrowRight: [39, ""], PageDown: [34, ""], PageUp: [33, ""], Home: [36, ""], End: [35, ""] };
     const key = String(args.key || "Enter");
     const [code, text] = KEYS[key] || [key.toUpperCase().charCodeAt(0), key.length === 1 ? key : ""];
-    const base = { key: key === "Space" ? " " : key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code };
+    // Optional modifiers, e.g. {"key": "Enter", "mods": "shift"}: CDP bitmask Alt=1, Ctrl=2, Meta=4, Shift=8.
+    const MODS = { alt: 1, ctrl: 2, control: 2, meta: 4, cmd: 4, shift: 8 };
+    const modifiers = String(args.mods || "").toLowerCase().split(/[+, ]+/).filter(Boolean).reduce((m, k) => m | (MODS[k] || 0), 0);
+    const base = { key: key === "Space" ? " " : key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code, modifiers };
     await send(session, "Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", ...base, text: text || undefined });
     await send(session, "Input.dispatchKeyEvent", { type: "keyUp", ...base });
     return { pressed: key };

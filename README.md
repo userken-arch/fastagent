@@ -160,3 +160,29 @@ never do pixel arithmetic; the daemon resolves geometry from live state.
 - `fastd.c` (+ generated protocol code for virtual-keyboard/data-control/screencopy)
 - `fastctl.py`, `fastctl2.py` — Hyprland socket client, persistent pointer server (`vinput2`)
 - Tests: `test_cdp_adapter.py`, `test_generic_sites.py`, `test_atspi.py`, `test_atspi_plan.py`, `planner_demo*.py`, `test_help.py`
+
+## Exact plans and form filling (2026-12-22)
+
+When the exact steps matter (a form on a logged-in site), skip the planner:
+
+```bash
+fastagent exec plan.json        # or: ... | fastagent exec -
+fastagent exec plan.json --dry-run
+```
+
+Same allowlist as `run`. Add `"full": true` to `browser_text` / `browser_eval` to get the whole
+result instead of a 300-character preview; `browser_text` now honours `url_contains` /
+`title_contains` / `target_id` like every other browser step.
+
+For forms, use `browser_call` with the daemon's `snapshot` → `type_id` → `click_id`:
+
+- `type_id` now clears **contenteditable** editors too (LinkedIn's headline and description
+  fields are editable divs, not inputs; before, the new text was appended to the old).
+- `press` takes `"mods": "shift"` (also ctrl, alt, meta). Rich editors need **Shift+Enter**
+  for a line break; plain Enter is ignored or submits.
+- Snapshot numbers change between page loads. Find an element by its label in the snapshot
+  each time, never reuse a number from an earlier load, and read a button's label before
+  clicking it (LinkedIn puts Delete next to Save).
+- Type, then read the field back and compare before clicking Save.
+- Sites like LinkedIn render lower sections only in the visible tab. Text missing from a
+  background tab may simply not be drawn yet: `activate` the tab before concluding.

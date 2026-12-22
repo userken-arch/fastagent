@@ -52,8 +52,8 @@ class CdpClient:
     def click_text(self, text, **kw): return self.call("click_text", {"text": text, **kw})
     def click_selector(self, selector, **kw): return self.call("click_selector", {"selector": selector, **kw})
     def links(self, selector="a", limit=30): return self.call("links", {"selector": selector, "limit": limit})["links"]
-    def text(self, max_chars=8000, selector=None):
-        args = {"max_chars": max_chars}
+    def text(self, max_chars=8000, selector=None, **kw):
+        args = {"max_chars": max_chars, **kw}
         if selector: args["selector"] = selector
         return self.call("text", args)["text"]
     def eval(self, expression, **kw): return self.call("eval", {"expression": expression, **kw}).get("value")

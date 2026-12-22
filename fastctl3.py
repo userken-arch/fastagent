@@ -139,11 +139,11 @@ class Daemon3:
         if do == "browser_links":
             return {"links": cdp.links(step.get("selector", "a"), step.get("limit", 30))}
         if do == "browser_text":
-            t = cdp.text(step.get("max_chars", 8000), selector=step.get("selector"))
-            return {"chars": len(t), "head": t[:300]}
+            t = cdp.text(step.get("max_chars", 8000), selector=step.get("selector"), **tgt)
+            return {"chars": len(t), "text": t} if step.get("full") else {"chars": len(t), "head": t[:300]}
         if do == "browser_eval":
             v = cdp.eval(step["expression"], **tgt)
-            return {"value": str(v)[:300]}
+            return {"value": v if step.get("full") else str(v)[:300]}
         if do == "browser_media_state":
             return cdp.media_state(all_=bool(step.get("all")), **tgt)
         if do == "browser_media_pause":
@@ -245,7 +245,8 @@ class Daemon3:
                     first_at = time.perf_counter()
                 if isinstance(do, str) and do.startswith("browser_"):
                     res = self._browser_step(step)
-                    detail = " " + json.dumps(res, default=str)[:300]
+                    # "full": true asks for the whole result (page text, eval value), not a 300-char preview.
+                    detail = " " + (json.dumps(res, default=str, ensure_ascii=False) if step.get("full") else json.dumps(res, default=str)[:300])
                 elif isinstance(do, str) and do.startswith("atspi_"):
                     res = self._atspi_step(step)
                     detail = " " + json.dumps(res, default=str)[:300]
